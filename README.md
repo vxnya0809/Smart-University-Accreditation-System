@@ -258,22 +258,28 @@ The database schema and tables are managed through the backend application and M
 Screenshots of the application will be added here to demonstrate its user interface and functionality.
 
 ### Dashboard
-<!-- Add dashboard screenshot here -->
+<img width="1600" height="900" alt="WhatsApp Image 2026-12-26 at 8 31 33 PM" src="https://github.com/user-attachments/assets/bf996295-09e3-4ab4-9d88-7851395c6ebe" />
+
 
 ### Department Management
-<!-- Add departments screenshot here -->
+<img width="1600" height="900" alt="WhatsApp Image 2026-12-26 at 8 31 51 PM" src="https://github.com/user-attachments/assets/0ec02cd1-572b-4776-ba5b-daea1eacdf95" />
+
 
 ### Accreditation Criteria
-<!-- Add criteria screenshot here -->
+<img width="1600" height="900" alt="WhatsApp Image 2026-12-26 at 8 32 17 PM" src="https://github.com/user-attachments/assets/b01c4cdd-cc35-4b73-acdb-ddc248ddf281" />
+
 
 ### Document Management
-<!-- Add documents screenshot here -->
+<img width="1600" height="900" alt="WhatsApp Image 2026-12-26 at 8 32 34 PM" src="https://github.com/user-attachments/assets/3aa9211e-48f5-47cc-b54b-14a2492cbd67" />
+
 
 ### Reports and Analytics
-<!-- Add reports screenshot here -->
+<img width="1600" height="900" alt="WhatsApp Image 2026-12-26 at 8 33 02 PM" src="https://github.com/user-attachments/assets/12491016-4df3-44ff-81d4-3e2d71535190" />
+
 
 ### Settings
-<!-- Add settings screenshot here -->
+<img width="1600" height="900" alt="WhatsApp Image 2026-12-26 at 8 35 00 PM" src="https://github.com/user-attachments/assets/51752ff0-60aa-4327-9f13-9bb55442f2b2" />
+
 
 ## 🚀 Future Enhancements
 
