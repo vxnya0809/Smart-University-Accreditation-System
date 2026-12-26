@@ -1,0 +1,406 @@
+/*general page styling*/
+:host{
+    display:block;
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: Arial,sans-serif;
+    color:#243047;
+}
+*{
+    box-sizing: border-box;
+}
+.dashboard{
+    display: flex;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    background: #f4f6fa;
+}
+/*sidebar*/
+.sidebar{
+    width: 245px;
+    min-width:245px;
+    height:100vh;
+    position:sticky;
+    top:0;
+    overflow-y:auto;
+    flex-shrink:0;
+    background: #172554;
+    color:white;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+}
+.brand{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 45px;
+}
+.brand-icon{
+    font-size: 32px;
+}
+.brand h2{
+    font-size: 20px;
+    margin: 0;
+}
+.menu-handling{
+    font-size: 11px;
+    color: #94a3b8;
+    margin-bottom: 15px;
+}
+nav{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.nav-link{
+    padding:13px 12px;
+    color: #cbd5e1;
+    text-decoration: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+.nav-link:hover,
+.nav-link.active{
+    background: #2563eb;
+    color: white;
+}
+.sidebar-footer{
+    margin-top: auto;
+    border-top: 1px solid #334155;
+    padding-top: 20px;
+}
+.sidebar-footer p{
+    margin-bottom: 5px;
+}
+.sidebar-footer small{
+    color:#94a3b8;
+}
+/*main content*/
+.main-content{
+    flex: 1;
+    min-width: 0;
+    min-height:0;
+    height:100vh;
+    overflow-y:auto;
+    overflow-x:hidden;
+    padding: 30px;
+}
+.topbar{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+.topbar h2{
+    margin: 0 0 6px;
+}
+.topbar p,
+.muted{
+    color:#8490a5;
+    font-size: 13px;
+}
+.profile{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.profile small{
+    display: block;
+    color: #8490a5;
+    margin-top: 4px;
+}
+.avatar{
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 12px;
+    border-radius: 50%;
+    font-weight: bold;
+}
+/* Welcome section */
+
+.welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.welcome h1 {
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.welcome p {
+  color: #8490a5;
+  font-size: 14px;
+}
+
+.date-label {
+  background: #dbeafe;
+  color: #1d4ed8;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+
+/* Statistics cards */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.stat-card,
+.panel {
+  background: white;
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.stat-icon {
+  font-size: 25px;
+  margin-bottom: 15px;
+}
+
+.stat-card p {
+  color: #8490a5;
+  font-size: 13px;
+}
+
+.stat-card h2 {
+  font-size: 27px;
+  margin-bottom: 0;
+  color: #172554;
+}
+
+
+/* Progress panels */
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.panel h3 {
+  font-size: 17px;
+  margin: 0 0 8px;
+}
+
+.progress-circle {
+  width: 155px;
+  height: 155px;
+  border-radius: 50%;
+  border: 12px solid #2563eb;
+  background: #eff6ff;
+  margin: 25px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-circle strong {
+  font-size: 30px;
+  color: #1d4ed8;
+}
+
+.progress-circle span {
+  color: #8490a5;
+  font-size: 12px;
+}
+
+.progress-note {
+  text-align: center;
+  font-size: 13px;
+  color: #8490a5;
+}
+
+
+/* Department progress */
+
+.department-item {
+  margin-top: 23px;
+}
+
+.department-heading {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 9px;
+  background: #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #2563eb;
+  border-radius: 10px;
+}
+
+
+/* Submissions table */
+
+.submissions-panel {
+  margin-bottom: 30px;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 15px 12px;
+  border-bottom: 1px solid #edf0f5;
+  font-size: 13px;
+}
+
+th {
+  color: #8490a5;
+  background: #f8fafc;
+}
+
+.status {
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+.approved {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.pending {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.review {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+
+/* Responsive design */
+
+@media (max-width: 1000px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .sidebar {
+    width: 75px;
+    padding: 15px 8px;
+  }
+
+  .brand h2,
+  .brand small,
+  .menu-heading,
+  .sidebar-footer,
+  .nav-link {
+    font-size: 0;
+  }
+
+  .nav-link {
+    padding: 15px 5px;
+  }
+
+  .main-content {
+    padding: 15px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .topbar {
+    align-items: flex-start;
+  }
+}
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-icon {
+  font-size: 27px;
+}
+
+.footer-description {
+  margin-top: 12px;
+  padding-left: 37px;
+  color: #aab9d4;
+  font-size: 11px;
+  line-height: 1.8;
+}
+/* Fix application layout when printing the report */
+@media print {
+
+  /* Remove the complete sidebar and its reserved space */
+  .dashboard {
+    display: block !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height:auto !important;
+    overflow: visible !important;
+  }
+
+  .dashboard > .sidebar {
+    display: none !important;
+  }
+
+  /* Expand the report area across the entire page */
+  .dashboard > .main-content {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    flex: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  html,
+  body {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}

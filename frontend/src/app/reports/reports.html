@@ -1,0 +1,303 @@
+<!-- WEBSITE VIEW: Original Reports dashboard -->
+<div class="screen-report">
+
+  <header class="report-header">
+    <div>
+      <p class="eyebrow">INSTITUTIONAL QUALITY ASSURANCE</p>
+      <h1>Institutional Accreditation Report</h1>
+      <p class="subtitle">Comprehensive institutional performance and accreditation assessment</p>
+    </div>
+    <div class="report-year">
+      <label>Academic Year</label>
+      <strong>{{ academicYear }}</strong>
+      <small>{{ accreditationFramework }}</small>
+    </div>
+  </header>
+
+  <section class="report-meta">
+    <div><span>Institution</span><strong>{{ universityName }}</strong></div>
+    <div><span>Report Generated</span><strong>{{ generatedDate }}</strong></div>
+    <div><span>Submission Deadline</span><strong>{{ submissionDeadline }}</strong></div>
+  </section>
+
+  <section class="report-section">
+    <div class="section-heading"><span>01</span><h2>Overall Accreditation Assessment</h2></div>
+    <div class="assessment-grid">
+      <div class="score-panel">
+        <div class="score-circle" [style.--score]="overallPercentage">
+          <strong>{{ overallPercentage }}%</strong>
+          <small>Overall Score</small>
+        </div>
+        <div class="score-details">
+          <h3>Institutional Performance</h3>
+          @if (targetAchieved) {
+            <span class="result-status achieved">Target Achieved</span>
+          } @else {
+            <span class="result-status not-achieved">Target Not Achieved</span>
+          }
+          <p>Required target: {{ targetPercentage }}%</p>
+          <p>Actual performance: {{ overallPercentage }}%</p>
+          <p>Difference: {{ overallPercentage - targetPercentage }} percentage points</p>
+        </div>
+      </div>
+      <div class="metric-panel">
+        <div class="metric"><span>Average Criteria Pass Percentage</span><strong>{{ averageCriteriaPassPercentage }}%</strong></div>
+        <div class="metric"><span>Criteria Met</span><strong>{{ criteriaMet }} / {{ totalCriteria }}</strong></div>
+        <div class="metric"><span>Criteria Not Met</span><strong>{{ criteriaNotMet }}</strong></div>
+        <div class="metric"><span>Total Departments</span><strong>{{ totalDepartments }}</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="report-section">
+    <div class="section-heading"><span>02</span><h2>Criteria Compliance Summary</h2></div>
+    <div class="compliance-summary">
+      <div class="compliance-item"><strong>{{ criteriaMet }}</strong><span>Met</span></div>
+      <div class="compliance-item"><strong>{{ criteriaNotMet }}</strong><span>Not Met</span></div>
+      <div class="compliance-item"><strong>{{ criteriaUnderReview }}</strong><span>Under Review</span></div>
+    </div>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Assessment Category</th><th>Performance</th><th>Target</th><th>Result</th></tr></thead>
+        <tbody>
+          @for (item of criteriaReports; track item.name) {
+            <tr>
+              <td>{{ item.name }}</td>
+              <td>
+                <div class="table-progress">
+                  <div class="progress-track"><div class="progress-fill" [style.width.%]="item.percentage"></div></div>
+                  <strong>{{ item.percentage }}%</strong>
+                </div>
+              </td>
+              <td>{{ targetPercentage }}%</td>
+              <td><span class="status-label" [class.met]="item.status === 'Met'" [class.not-met]="item.status === 'Not Met'">{{ item.status }}</span></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="report-section">
+    <div class="section-heading"><span>03</span><h2>Department-wise Performance Evaluation</h2></div>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Department</th><th>Actual Performance</th><th>Target</th><th>Assessment</th><th>Remarks</th></tr></thead>
+        <tbody>
+          @for (dept of departmentReports; track dept.name) {
+            <tr>
+              <td>{{ dept.name }}</td>
+              <td><strong>{{ dept.actual }}%</strong></td>
+              <td>{{ dept.target }}%</td>
+              <td><span class="status-label" [class.met]="dept.actual >= dept.target" [class.not-met]="dept.actual < dept.target">{{ dept.status }}</span></td>
+              <td>{{ dept.remarks }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="report-section">
+    <div class="section-heading"><span>04</span><h2>Document Submission & Verification</h2></div>
+    <div class="document-metrics">
+      <div><span>Total Submitted</span><strong>{{ totalDocuments }}</strong></div>
+      <div><span>Approved</span><strong>{{ approvedDocuments }}</strong></div>
+      <div><span>Pending</span><strong>{{ pendingDocuments }}</strong></div>
+      <div><span>Under Review</span><strong>{{ documentsUnderReview }}</strong></div>
+    </div>
+    <p class="section-note">Pending and under-review documents must be verified and mapped to their respective accreditation criteria before final submission.</p>
+  </section>
+
+  <section class="report-section">
+    <div class="section-heading"><span>05</span><h2>Areas Requiring Improvement & Corrective Action</h2></div>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>Area</th><th>Current</th><th>Target</th><th>Recommended Action</th><th>Deadline</th></tr></thead>
+        <tbody>
+          @for (action of correctiveActions; track action.area) {
+            <tr>
+              <td>{{ action.area }}</td>
+              <td>{{ action.current }}{{ action.area === 'Document Verification' ? '' : '%' }}</td>
+              <td>{{ action.target }}{{ action.area === 'Document Verification' ? '' : '%' }}</td>
+              <td>{{ action.action }}</td>
+              <td>{{ action.deadline }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="report-section">
+    <div class="section-heading"><span>06</span><h2>Evaluation Timeline & Milestones</h2></div>
+    <div class="timeline">
+      @for (milestone of milestones; track milestone.name) {
+        <div class="timeline-item">
+          <div class="timeline-marker" [class.completed]="milestone.status === 'Completed'" [class.current]="milestone.status === 'In Progress'"></div>
+          <div>
+            <strong>{{ milestone.name }}</strong>
+            <p>{{ milestone.date }}</p>
+            <span class="timeline-status">{{ milestone.status }}</span>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="final-assessment">
+    <div>
+      <p class="eyebrow">FINAL INSTITUTIONAL ASSESSMENT</p>
+      <h2>{{ targetAchieved ? 'Overall Performance Target Achieved' : 'Further Improvement Required' }}</h2>
+      <p>The institution recorded an overall performance score of {{ overallPercentage }}%, against the proposed target of {{ targetPercentage }}%. The average criteria pass percentage is {{ averageCriteriaPassPercentage }}%. Continued attention is recommended for areas below target, document verification and timely completion of corrective actions.</p>
+    </div>
+    <div class="verdict-stamp" [class.success]="targetAchieved">{{ targetAchieved ? 'TARGET ACHIEVED' : 'ACTION REQUIRED' }}</div>
+  </section>
+
+  <section class="report-disclaimer">
+    <strong>Assessment note</strong>
+    <p>This report is generated using the current department, accreditation criteria and document records stored in the system. Performance percentages are indicative calculations based on document approval and criterion completion statuses. Targets and milestones are configurable planning values. This report does not represent an official accreditation decision or certification..</p>
+  </section>
+
+  <footer class="report-footer">
+    <p>End of Institutional Accreditation Report</p>
+    <button class="download-btn" type="button" (click)="downloadReport()">↓ Download Report (PDF)</button>
+    <small>The downloaded document will contain the formal written report.</small>
+  </footer>
+</div>
+
+
+<!-- PDF VIEW: Formal written report; hidden on the webpage -->
+<article class="formal-report print-report">
+
+  <header class="document-header">
+    <p class="document-brand">SMART UNIVERSITY</p>
+    <p class="document-subtitle">Accreditation Management System</p>
+    <div class="header-line"></div>
+    <h1>INSTITUTIONAL ACCREDITATION REPORT</h1>
+    <h2>Academic Year {{ academicYear }}</h2>
+    <p>Institutional Performance and Quality Assessment</p>
+  </header>
+
+  <section class="document-details">
+    <p><strong>Institution:</strong> {{ universityName }}</p>
+    <p><strong>Assessment Framework:</strong> {{ accreditationFramework }}</p>
+    <p><strong>Report Generated:</strong> {{ generatedDate }}</p>
+    <p><strong>Final Submission Deadline:</strong> {{ submissionDeadline }}</p>
+  </section>
+
+  <section class="document-section">
+    <h2>1. Introduction</h2>
+    <p>This report presents an overview of {{ universityName }}'s academic performance, institutional quality, department-level progress, accreditation criteria and supporting documentation for academic year {{ academicYear }}.</p>
+    <p>Its purpose is to review institutional progress against the proposed assessment requirements, identify areas requiring improvement and establish corrective actions before final submission.</p>
+  </section>
+
+  <section class="document-section">
+    <h2>2. Overall Institutional Performance</h2>
+    <p>The institution has recorded an overall performance score of <strong>{{ overallPercentage }}%</strong>, against the proposed institutional target of <strong>{{ targetPercentage }}%</strong>. This represents a difference of <strong>{{ overallPercentage - targetPercentage }} percentage points</strong>.</p>
+    @if (targetAchieved) {
+      <p>Based on the proposed target, the institution has achieved its overall performance target. However, this does not mean every individual accreditation requirement has been satisfied. Areas falling below target must still be addressed.</p>
+    } @else {
+      <p>The institution has not yet achieved its proposed overall performance target. An improvement of {{ targetPercentage - overallPercentage }} percentage points is required.</p>
+    }
+    <p>The average criteria pass percentage is <strong>{{ averageCriteriaPassPercentage }}%</strong>. Out of {{ totalCriteria }} assessment criteria, {{ criteriaMet }} are recorded as met, {{ criteriaNotMet }} are not met and {{ criteriaUnderReview }} are under review.</p>
+    <p>The assessment currently covers {{ totalDepartments }} departments.</p>
+  </section>
+
+  <section class="document-section">
+    <h2>3. Accreditation Criteria Assessment</h2>
+    <p>The following written summaries describe the six assessment categories against the proposed target of {{ targetPercentage }}%.</p>
+    @for (item of criteriaReports; track item.name; let i = $index) {
+      <div class="written-item">
+        <h3>3.{{ i + 1 }} {{ item.name }}</h3>
+        <p>The recorded performance is <strong>{{ item.percentage }}%</strong>, against the proposed target of {{ targetPercentage }}%. The assessment result is <strong>{{ item.status }}</strong>.</p>
+        @if (item.percentage < targetPercentage) {
+          <p>This category has not reached the proposed target. The institution should identify the reasons for the shortfall, improve supporting evidence and prepare corrective actions to achieve at least {{ targetPercentage }}%.</p>
+        } @else {
+          <p>This category has reached the proposed target. The institution should maintain its performance and ensure supporting documents remain complete and verifiable.</p>
+        }
+      </div>
+    }
+  </section>
+
+  <section class="document-section">
+    <h2>4. Department-wise Performance Evaluation</h2>
+    <p>Department-level assessment helps understand how individual departments contribute to institutional accreditation performance.</p>
+    @for (dept of departmentReports; track dept.name; let i = $index) {
+      <div class="written-item">
+        <h3>4.{{ i + 1 }} {{ dept.name }}</h3>
+        <p>The department recorded an actual performance of <strong>{{ dept.actual }}%</strong>, against its target of <strong>{{ dept.target }}%</strong>. Its assessment status is <strong>{{ dept.status }}</strong>. {{ dept.remarks }}</p>
+        @if (dept.actual < dept.target) {
+          <p>The department is required to improve its performance by {{ dept.target - dept.actual }} percentage points and complete corrective actions before the review deadline.</p>
+        }
+      </div>
+    }
+  </section>
+
+  <section class="document-section">
+    <h2>5. Document Submission and Verification</h2>
+    <p>The institution has recorded {{ totalDocuments }} submitted documents. Of these, {{ approvedDocuments }} are approved, {{ pendingDocuments }} are pending and {{ documentsUnderReview }} are under review.</p>
+    <p>All pending and under-review documents should be checked for completeness, accuracy, relevance and proper mapping to their respective accreditation criteria. Evidence should adequately support the performance claims made by the institution.</p>
+    <p>The documentation team should complete verification and organize the evidence repository before the submission deadline.</p>
+  </section>
+
+  <section class="document-section">
+    <h2>6. Areas Requiring Improvement and Corrective Action Plan</h2>
+    <p>The assessment identifies areas requiring additional attention. The following actions are proposed to address the identified gaps.</p>
+    @for (action of correctiveActions; track action.area; let i = $index) {
+      <div class="written-item">
+        <h3>6.{{ i + 1 }} {{ action.area }}</h3>
+        <p><strong>Current performance or pending count:</strong> {{ action.current }}{{ action.area === 'Document Verification' ? '' : '%' }}. <strong>Proposed target:</strong> {{ action.target }}{{ action.area === 'Document Verification' ? '' : '%' }}.</p>
+        <p><strong>Recommended action:</strong> {{ action.action }}</p>
+        <p><strong>Completion deadline:</strong> {{ action.deadline }}</p>
+      </div>
+    }
+  </section>
+
+  <section class="document-section">
+    <h2>7. Evaluation Timeline and Important Milestones</h2>
+    <p>The following milestones establish the proposed schedule for completing the accreditation preparation process.</p>
+    @for (milestone of milestones; track milestone.name; let i = $index) {
+      <div class="written-item">
+        <h3>7.{{ i + 1 }} {{ milestone.name }}</h3>
+        <p><strong>Scheduled date:</strong> {{ milestone.date }}</p>
+        <p><strong>Current status:</strong> {{ milestone.status }}</p>
+      </div>
+    }
+  </section>
+
+  <section class="document-section">
+    <h2>8. Recommendations</h2>
+    <p>The institution should focus on improving categories and departments that have not reached the proposed performance target. Department heads should monitor corrective actions and provide updated evidence within assigned deadlines.</p>
+    <p>The documentation team should complete verification of pending and under-review records. All evidence should be checked for authenticity, relevance and completeness before final submission.</p>
+    <p>Regular internal reviews should be conducted to monitor progress, identify delays and ensure that the institution is prepared for the final assessment.</p>
+  </section>
+
+  <section class="document-section final-conclusion">
+    <h2>9. Final Assessment and Conclusion</h2>
+    <p>{{ universityName }} has recorded an overall performance of {{ overallPercentage }}%, compared with the proposed target of {{ targetPercentage }}%. The average criteria pass percentage stands at {{ averageCriteriaPassPercentage }}%.</p>
+    @if (targetAchieved) {
+      <p>The institution has achieved the proposed overall performance target. Nevertheless, the criteria and department-level gaps identified in this report require attention before final submission.</p>
+    } @else {
+      <p>The institution has not yet achieved the proposed overall performance target. Additional improvement and timely completion of corrective actions are necessary.</p>
+    }
+    <p>The institution should complete the recommended actions and supporting documentation by <strong>{{ submissionDeadline }}</strong>. The final accreditation decision must be made by the authorized accreditation body using its applicable framework and verified evidence.</p>
+  </section>
+
+  <section class="signature-section">
+    <div>
+      <p><strong>Prepared for:</strong></p>
+      <p>Institutional Quality Assurance and Accreditation Review</p>
+    </div>
+    <div>
+      <p><strong>Authorized Reviewer's Signature:</strong></p>
+      <p>________________________________</p>
+    </div>
+  </section>
+
+  <section class="document-note">
+    <strong>Important Assessment Note</strong>
+    <p>This report is generated using the current department, accreditation criteria and document records stored in the system. Performance percentages are indicative calculations based on document approval and criterion completion statuses. Targets and milestones are configurable planning values. This report does not represent an official accreditation decision or certification..</p>
+  </section>
+
+</article>

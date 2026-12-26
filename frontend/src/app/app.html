@@ -1,0 +1,57 @@
+
+<div class="dashboard">
+
+  <aside class="sidebar">
+
+    <div class="brand">
+      <span class="brand-icon">🎓</span>
+      <div>
+        <h2>AccrediSmart</h2>
+        <small>University Portal</small>
+      </div>
+    </div>
+
+    <p class="menu-heading">MAIN MENU</p>
+
+    <nav>
+      <a routerLink="/dashboard"
+         routerLinkActive="active"
+         class="nav-link">
+        ▦ Dashboard
+      </a>
+
+      <a routerLink="/departments"
+         routerLinkActive="active"
+         class="nav-link">
+        🏛 Departments
+      </a>
+
+      <a routerLink = "/criteria" routerLinkActive="active" class="nav-link">📋 Accreditation Criteria</a>
+      <a routerLink="/documents" routerLinkActive="active" class="nav-link">📁 Documents</a>
+      <a routerLink="/reports" routerLinkActivate="active" class="nav-link">📊 Reports</a>
+      <a routerLink="/settings" routerLinkActivate="active" class="nav-link">⚙ Settings</a>
+    </nav>
+
+    <div class="sidebar-footer">
+  <div class="footer-brand">
+    <span class="footer-icon">🛡️</span>
+    <div>
+      <p>{{ universityName }}</p>
+      <small>Accreditation Management</small>
+    </div>
+  </div>
+
+  <div class="footer-description">
+    Institutional Excellence
+    <br>
+    Quality Assurance & Accreditation
+  </div>
+</div>
+
+  </aside>
+
+  <main class="main-content">
+    <router-outlet />
+  </main>
+
+</div>

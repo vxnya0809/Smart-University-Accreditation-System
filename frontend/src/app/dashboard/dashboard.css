@@ -1,0 +1,330 @@
+
+
+:host {
+  display: block;
+  color: #263248;
+}
+
+/* Page heading */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 28px;
+}
+
+.page-header h1 {
+  font-size: 28px;
+  margin: 0 0 8px;
+  color: #1d2b50;
+}
+
+.page-header p {
+  color: #788397;
+  margin: 0;
+}
+
+.academic-year {
+  background: #e8efff;
+  color: #2858c5;
+  padding: 10px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* Statistics cards */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.stat-card,
+.content-card {
+  background: white;
+  padding: 22px;
+  border-radius: 15px;
+  border: 1px solid #edf2fa;
+  box-shadow: 0 3px 12px rgba(30, 80, 150, 0.05);
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  transition: transform 0.3s ease,
+              box-shadow 0.3s ease,
+              border-color 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  border-color: #38bdf8;
+  box-shadow:
+    0 0 8px rgba(56, 189, 248, 0.65),
+    0 0 20px rgba(56, 189, 248, 0.4),
+    0 0 35px rgba(56, 189, 248, 0.2);
+}
+
+.stat-icon {
+  width: 55px;
+  height: 55px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e8f1ff;
+  border-radius: 14px;
+  font-size: 25px;
+}
+
+.stat-details {
+  min-width: 0;
+}
+
+.stat-card h3 {
+  color: #788397;
+  font-size: 13px;
+  font-weight: 500;
+  margin: 0 0 10px;
+}
+
+.stat-card h2 {
+  font-size: 29px;
+  margin: 0 0 6px;
+  color: #1d2b50;
+}
+
+.stat-card p {
+  color: #929bad;
+  font-size: 12px;
+  margin: 0;
+}
+
+/* Content cards */
+.content-card {
+  margin-bottom: 22px;
+}
+
+.content-card h2 {
+  font-size: 18px;
+  margin: 0 0 22px;
+  color: #1d2b50;
+}
+
+/* Overall progress section */
+.overall-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+}
+
+.overall-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.overall-left h2 {
+  margin-bottom: 24px;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  color: #39465c;
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background: #e9edf4;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2563eb, #38a3ff);
+  border-radius: 20px;
+}
+
+/* Circular progress */
+.progress-ring {
+  width: 125px;
+  height: 125px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: 0 0 18px rgba(37, 99, 235, 0.2);
+}
+
+.progress-ring::before {
+  content: "";
+  position: absolute;
+  width: 98px;
+  height: 98px;
+  background: white;
+  border-radius: 50%;
+}
+
+.progress-ring span {
+  position: relative;
+  font-size: 25px;
+  font-weight: 700;
+  color: #1e3a8a;
+}
+
+/* Department progress */
+.department-progress {
+  display: grid;
+  grid-template-columns: 170px 1fr 45px;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.department-progress:last-child {
+  margin-bottom: 0;
+}
+
+.department-progress strong {
+  text-align: right;
+  color: #2858c5;
+}
+
+/* Recent submissions table */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 15px 12px;
+  border-bottom: 1px solid #edf0f5;
+  font-size: 14px;
+}
+
+th {
+  color: #788397;
+  font-weight: 600;
+  background: #f3f7ff;
+}
+
+td {
+  color: #39465c;
+}
+
+tbody tr {
+  transition: background 0.2s ease;
+}
+
+tbody tr:hover {
+  background: #f6f9ff;
+}
+
+/* Status badges */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-badge::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.approved {
+  color: #047857;
+  background: #d1fae5;
+}
+
+.approved::before {
+  background: #059669;
+  box-shadow: 0 0 7px #10b981;
+}
+
+.pending {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.pending::before {
+  background: #dc2626;
+  box-shadow: 0 0 7px #ef4444;
+}
+
+.review {
+  color: #b45309;
+  background: #fef3c7;
+}
+
+.review::before {
+  background: #d97706;
+  box-shadow: 0 0 7px #f59e0b;
+}
+
+/* Responsive layout */
+@media (max-width: 1100px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .overall-card {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .overall-left {
+    width: 100%;
+  }
+
+  .department-progress {
+    grid-template-columns: 110px 1fr 40px;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .content-card {
+    padding: 16px;
+  }
+
+  table {
+    min-width: 450px;
+  }
+}

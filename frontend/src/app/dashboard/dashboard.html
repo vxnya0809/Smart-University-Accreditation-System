@@ -1,0 +1,140 @@
+
+<div class="page-header">
+  <div>
+    <h1>▥ Dashboard</h1>
+    <p>Welcome back, Admin! Here's your accreditation overview.</p>
+  </div>
+  <span class="academic-year">📅 Academic Year 2026–27</span>
+</div>
+
+<!-- Statistics cards -->
+<section class="stats-grid">
+
+  <div class="stat-card">
+    <div class="stat-icon">🏛️</div>
+    <div class="stat-details">
+      <h3>Total Departments</h3>
+      <h2>{{ totalDepartments }}</h2>
+      <p>Registered departments</p>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon">📋</div>
+    <div class="stat-details">
+      <h3>Total Criteria</h3>
+      <h2>{{ totalCriteria }}</h2>
+      <p>Accreditation criteria</p>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon">📤</div>
+    <div class="stat-details">
+      <h3>Documents Submitted</h3>
+      <h2>{{ totalDocuments }}</h2>
+      <p>Documents uploaded</p>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon">🕒</div>
+    <div class="stat-details">
+      <h3>Pending Documents</h3>
+      <h2>{{ pendingDocuments }}</h2>
+      <p>Awaiting submission or review</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- Overall accreditation progress -->
+<section class="content-card overall-card">
+
+  <div class="overall-left">
+    <h2>📈 Overall Accreditation Progress</h2>
+
+    <div class="progress-info">
+      <span>Document Approval Progress</span>
+    </div>
+
+    <div class="progress-track">
+      <div
+        class="progress-fill"
+        [style.width.%]="overallProgress">
+      </div>
+    </div>
+  </div>
+
+  <div
+  class="progress-ring"
+  [style.background]="'conic-gradient(#2563eb 0% ' + overallProgress + '%, #e5eaf3 ' + overallProgress + '% 100%)'">
+  <span>{{ overallProgress }}%</span>
+  </div>
+
+</section>
+
+<!-- Department progress -->
+<section class="content-card">
+
+  <h2>🏛️ Department Progress</h2>
+
+  @for (dept of departmentProgress; track dept.name) {
+    <div class="department-progress">
+      <span>{{ dept.name }}</span>
+
+      <div class="progress-track">
+        <div
+          class="progress-fill"
+          [style.width.%]="dept.progress">
+        </div>
+      </div>
+
+      <strong>{{ dept.progress }}%</strong>
+    </div>
+  }
+
+</section>
+
+<!-- Recent document submissions -->
+<section class="content-card">
+
+  <h2>📄 Recent Document Submissions</h2>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Department</th>
+          <th>Document</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (doc of recentDocuments; track doc.id) {
+          <tr>
+            <td>{{ doc.department }}</td>
+            <td>{{ doc.title }}</td>
+            <td>
+              <span
+                class="status-badge"
+                [class.approved]="doc.status === 'Approved'"
+                [class.pending]="doc.status === 'Pending'"
+                [class.review]="doc.status === 'Under Review'">
+                {{ doc.status }}
+              </span>
+            </td>
+          </tr>
+        }
+
+        @if (recentDocuments.length === 0) {
+          <tr>
+            <td colspan="3">No documents submitted yet.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+</section>

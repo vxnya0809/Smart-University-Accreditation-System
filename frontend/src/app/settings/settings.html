@@ -1,0 +1,130 @@
+<div class="settings-page">
+
+  <div class="page-header">
+    <div>
+      <h1>System Settings</h1>
+      <p>Manage institutional information and accreditation configurations.</p>
+    </div>
+  </div>
+
+  <!-- Institution Profile -->
+  <section class="settings-card">
+    <div class="card-heading">
+      <div class="heading-icon"><span>🏛️</span></div>
+      <div>
+        <h2>Institution Profile</h2>
+        <p>Basic information about your institution.</p>
+      </div>
+    </div>
+
+    <div class="settings-grid">
+      <div class="form-group">
+        <label>Institution Name</label>
+        <input type="text" [(ngModel)]="institutionName">
+      </div>
+
+      <div class="form-group">
+        <label>Institution Code</label>
+        <input type="text" [(ngModel)]="institutionCode">
+      </div>
+
+      <div class="form-group full-width">
+        <label>Official Contact Email</label>
+        <input type="email" [(ngModel)]="contactEmail">
+      </div>
+    </div>
+  </section>
+
+  <!-- Academic Configuration -->
+  <section class="settings-card">
+    <div class="card-heading">
+      <div class="heading-icon"><span>📚</span></div>
+      <div>
+        <h2>Academic Configuration</h2>
+        <p>Configure the academic year and assessment framework.</p>
+      </div>
+    </div>
+
+    <div class="settings-grid">
+      <div class="form-group">
+        <label>Academic Year</label>
+        <select [(ngModel)]="academicYear">
+          <option value="2025-2026">2025–2026</option>
+          <option value="2026-2027">2026–2027</option>
+          <option value="2027-2028">2027–2028</option>
+          <option value="2028-2029">2028–2029</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Accreditation Framework</label>
+        <select [(ngModel)]="accreditationFramework">
+          <option value="Institutional Assessment">Institutional Assessment</option>
+          <option value="NAAC">NAAC</option>
+          <option value="NBA">NBA</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- Accreditation Settings -->
+  <section class="settings-card">
+    <div class="card-heading">
+      <div class="heading-icon"><span>🎯</span></div>
+      <div>
+        <h2>Accreditation Settings</h2>
+        <p>Set the proposed performance target and submission deadline.</p>
+      </div>
+    </div>
+
+    <div class="settings-grid">
+      <div class="form-group">
+        <label>Target Performance (%)</label>
+        <input type="number" min="0" max="100"
+          [(ngModel)]="targetPercentage">
+        <small>Proposed institutional performance target.</small>
+      </div>
+
+      <div class="form-group">
+        <label>Final Submission Deadline</label>
+        <input type="date" [(ngModel)]="submissionDeadline">
+      </div>
+    </div>
+  </section>
+
+  <!-- Administrator Information -->
+  <section class="settings-card">
+    <div class="card-heading">
+      <div class="heading-icon"><span>👤</span></div>
+      <div>
+        <h2>Administrator Information</h2>
+        <p>Details of the person managing the accreditation system.</p>
+      </div>
+    </div>
+
+    <div class="settings-grid">
+      <div class="form-group">
+        <label>Administrator Name</label>
+        <input type="text" [(ngModel)]="adminName">
+      </div>
+
+      <div class="form-group">
+        <label>Administrator Role</label>
+        <input type="text" [(ngModel)]="adminRole">
+      </div>
+    </div>
+  </section>
+
+  <!-- Save Settings -->
+  <div class="settings-actions">
+    @if (savedMessage) {
+      <p class="success-message">✓ Settings saved successfully!</p>
+    }
+
+    <button class="save-btn" (click)="saveSettings()">
+      Save Changes
+    </button>
+  </div>
+
+</div>

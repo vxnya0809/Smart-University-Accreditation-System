@@ -1,0 +1,140 @@
+
+<div class="page-header">
+  <div>
+    <h1>Document Management</h1>
+    <p>Upload, organize and track accreditation documents.</p>
+  </div>
+</div>
+
+<div class="documents-layout">
+
+  <!-- Document Form -->
+  <section class="content-card">
+    <h2>{{ editingId !== null ? 'Edit Document' : 'Upload New Document' }}</h2>
+
+    <div class="form-group">
+      <label>Document Title</label>
+      <input
+        type="text"
+        [(ngModel)]="title"
+        placeholder="Enter document title">
+    </div>
+
+    <div class="form-group">
+      <label>Department</label>
+      <select [(ngModel)]="department">
+        <option value="">Select Department</option>
+
+@for (dept of departments; track dept.id) {
+  <option [value]="dept.name">
+    {{ dept.name }}
+  </option>
+}
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Accreditation Criterion</label>
+      <select [(ngModel)]="criterion">
+        <option value="">Select Criterion</option>
+        <option value="Curriculum Design">Curriculum Design</option>
+        <option value="Faculty Qualifications">Faculty Qualifications</option>
+        <option value="Research and Publications">Research and Publications</option>
+        <option value="Infrastructure Facilities">Infrastructure Facilities</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Select Document</label>
+      <input
+        type="file"
+        #fileInput
+        accept=".pdf,.doc,.docx,.xls,.xlsx"
+        (change)="onFileSelected($event)">
+      @if (fileName) {
+        <small class="file-name">Selected: {{ fileName }}</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label>Submission Date</label>
+      <input
+        type="date"
+        [(ngModel)]="submittedDate">
+    </div>
+
+    <div class="form-group">
+      <label>Status</label>
+      <select [(ngModel)]="status">
+        <option value="Pending">Pending</option>
+        <option value="Under Review">Under Review</option>
+        <option value="Approved">Approved</option>
+      </select>
+    </div>
+
+    <div class="form-actions">
+      <button class="primary-btn" (click)="saveDocument()">
+        {{ editingId !== null ? 'Update Document' : 'Add Document' }}
+      </button>
+
+      <button class="secondary-btn" (click)="resetForm()">
+        Clear
+      </button>
+    </div>
+  </section>
+
+  <!-- Documents Table -->
+  <section class="content-card documents-list">
+    <h2>Submitted Documents</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Document</th>
+          <th>Department</th>
+          <th>Criterion</th>
+          <th>File</th>
+          <th>Date</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (item of documents; track item.id) {
+          <tr>
+            <td>{{ item.title }}</td>
+            <td>{{ item.department }}</td>
+            <td>{{ item.criterion }}</td>
+            <td>{{ item.fileName }}</td>
+            <td>{{ item.submissionDate }}</td>
+            <td>
+  <span class="status-text">
+    @if (item.status === 'Approved') {
+      🟢 Approved
+    } @else if (item.status === 'Pending') {
+      🟡 Pending
+    } @else if (item.status === 'Under Review') {
+      🔵 Under Review
+    }
+  </span>
+</td>
+            <td>
+              <button class="edit-btn" (click)="editDocument(item)">
+                Edit
+              </button>
+              <button class="edit-btn" (click)="downloadDocument(item.id)">
+                     Download
+              </button>
+              <button class="delete-btn" (click)="deleteDocument(item.id)">
+                Delete
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+
+</div>
+

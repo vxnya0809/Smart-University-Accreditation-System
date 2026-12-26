@@ -1,0 +1,86 @@
+
+<div class="page-header">
+  <div>
+    <h1>Departments</h1>
+    <p>Manage university departments and their details.</p>
+  </div>
+</div>
+
+<div class="department-layout">
+
+  <section class="content-card">
+    <h2>{{ editingId !== null ? 'Edit Department' : 'Add New Department' }}</h2>
+
+    <div class="form-group">
+      <label>Department Name</label>
+      <input
+        type="text"
+        [(ngModel)]="departmentName"
+        placeholder="Enter department name">
+    </div>
+
+    <div class="form-group">
+      <label>Department Code</label>
+      <input
+        type="text"
+        [(ngModel)]="departmentCode"
+        placeholder="Enter department code">
+    </div>
+
+    <div class="form-group">
+      <label>Head of Department</label>
+      <input
+        type="text"
+        [(ngModel)]="departmentHod"
+        placeholder="Enter HOD name">
+    </div>
+
+    <div class="form-actions">
+      <button class="primary-btn" (click)="saveDepartment()">
+        {{ editingId !== null ? 'Update Department' : 'Add Department' }}
+      </button>
+
+      <button class="secondary-btn" (click)="resetForm()">
+        Clear
+      </button>
+    </div>
+  </section>
+
+  <section class="content-card department-list">
+    <h2>Department List</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Department</th>
+          <th>Code</th>
+          <th>Head of Department</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (department of departments; track department.id) {
+          <tr>
+            <td>{{ department.name }}</td>
+            <td>{{ department.code }}</td>
+            <td>{{ department.hod }}</td>
+            <td>
+              <button class="edit-btn"
+                (click)="editDepartment(department)">
+                Edit
+              </button>
+
+              <button class="delete-btn"
+                (click)="deleteDepartment(department.id)">
+                Delete
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+
+</div>
+

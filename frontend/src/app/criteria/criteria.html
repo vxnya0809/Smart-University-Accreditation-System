@@ -1,0 +1,128 @@
+
+
+<div class="page-header">
+  <div>
+    <h1>Accreditation Criteria</h1>
+    <p>Manage and track university accreditation requirements.</p>
+  </div>
+</div>
+
+<div class="criteria-layout">
+
+  <section class="content-card">
+    <h2>{{ editingId !== null ? 'Edit Criterion' : 'Add New Criterion' }}</h2>
+
+    <div class="form-group">
+      <label>Criterion Name</label>
+      <input
+        type="text"
+        [(ngModel)]="criterionName"
+        placeholder="Enter criterion name">
+    </div>
+
+    <div class="form-group">
+      <label>Category</label>
+      <select [(ngModel)]="category">
+        <option value="">Select Category</option>
+        @for (item of categories; track item) {
+          <option [value]="item">{{ item }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Applicability</label>
+      <select [(ngModel)]="applicability">
+        <option value="All Departments">All Departments</option>
+        <option value="Specific Department">Specific Department</option>
+      </select>
+    </div>
+
+    @if (applicability === 'Specific Department') {
+      <div class="form-group">
+        <label>Department</label>
+        <select [(ngModel)]="department">
+          <option value="">Select Department</option>
+          @for (dept of departments; track dept.id) {
+            <option [value]="dept.name">{{ dept.name }}</option>
+          }
+        </select>
+      </div>
+    }
+
+    <div class="form-group">
+      <label>Description</label>
+      <textarea
+        [(ngModel)]="description"
+        placeholder="Enter criterion description">
+      </textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Status</label>
+      <select [(ngModel)]="status">
+        <option value="Pending">Pending</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Completed">Completed</option>
+      </select>
+    </div>
+
+    <div class="form-actions">
+      <button class="primary-btn" (click)="saveCriterion()">
+        {{ editingId !== null ? 'Update Criterion' : 'Add Criterion' }}
+      </button>
+
+      <button type="button" (click)="resetForm()">
+        Clear
+      </button>
+    </div>
+  </section>
+
+  <section class="content-card">
+    <h2>Criterion Records</h2>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Criterion</th>
+            <th>Category</th>
+            <th>Applicability</th>
+            <th>Department</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (item of criteria; track item.id) {
+            <tr>
+              <td>{{ item.name }}</td>
+              <td>{{ item.category }}</td>
+              <td>{{ item.applicability }}</td>
+              <td>{{ item.department }}</td>
+              <td>{{ item.description }}</td>
+              <td>
+  <span class="status-text">
+    @if (item.status === 'Pending') {
+       Pending
+    } @else if (item.status === 'In Progress') {
+       In Progress
+    } @else if (item.status === 'Completed') {
+       Completed
+    }
+  </span>
+</td>
+              <td>
+                <button class="edit-btn" (click)="editCriterion(item)">Edit</button>
+                <button class="delete-btn" (click)="deleteCriterion(item.id)">Delete</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
